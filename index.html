@@ -29,12 +29,13 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/assets/site.css?v=7f36db3700" />
+    <link rel="stylesheet" href="/assets/site.css?v=46e43c17cf" />
     <script src="/assets/theme.js?v=32655ac0b0"></script>
-    <script src="/assets/ambient.js?v=198ffc75d0" defer></script>
+    <script src="/assets/latent.js?v=71397897bd" defer></script>
+    <script src="/assets/console.js?v=a46f1090e2" defer></script>
     <script src="/assets/signal.js?v=8cf79be833" defer></script>
     <script src="/assets/figures.js?v=457213f7b7" defer></script>
-    <script src="/assets/trace.js?v=79443aadfb" defer></script>
+    <script src="/assets/trace.js?v=ee4daba7f4" defer></script>
     <script src="/assets/site.js?v=7e73e30dbe" defer></script>
 
     <script type="application/ld+json">
@@ -68,32 +69,33 @@
     <a class="skip" href="#main">Skip to content</a>
 
     <div class="backdrop" aria-hidden="true">
-      <canvas id="ambient"></canvas>
-      <div class="spot"></div>
-      <div class="grain"></div>
+      <div class="grid-floor"></div>
+      <div class="scan"></div>
     </div>
     <div class="progress" id="progress" aria-hidden="true"></div>
 
     <header class="site-head">
       <div class="wrap head-inner">
-        <a class="logo" href="/">Nishanth<span class="logo-dot" aria-hidden="true"></span></a>
+        <a class="logo" href="/"><span class="logo-mark" aria-hidden="true">NR</span><span class="logo-text">nishanth<span>.ravula</span></span></a>
         <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-menu">Menu</button>
         <div class="site-menu" id="site-menu">
           <nav aria-label="Site">
             <ul>
-              <li><a href="#about">About</a></li>
-              <li><a href="#experience">Experience</a></li>
-              <li><a href="#work">Work</a></li>
-              <li><a href="#skills">Skills</a></li>
-              <li><a href="#contact">Contact</a></li>
+              <li><a href="#about"><i>01</i>Profile</a></li>
+              <li><a href="#experience"><i>02</i>Run log</a></li>
+              <li><a href="#work"><i>03</i>Deployments</a></li>
+              <li><a href="#skills"><i>04</i>Stack</a></li>
+              <li><a href="#contact"><i>05</i>Uplink</a></li>
             </ul>
           </nav>
           <div class="tools">
+            <span class="clock mono" id="clock" aria-hidden="true">TX --:--:--</span>
+            <button type="button" class="icon-btn wide" data-console aria-label="Open the command console"><kbd>⌘K</kbd></button>
             <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch theme">
               <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" /></svg>
               <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z" /></svg>
             </button>
-            <a class="btn small" href="/resume.pdf" download>Résumé <span aria-hidden="true">↓</span></a>
+            <a class="btn small primary" href="/resume.pdf" download>Résumé <span aria-hidden="true">↓</span></a>
           </div>
         </div>
       </div>
@@ -101,94 +103,121 @@
 
     <main id="main">
       <section class="hero" aria-labelledby="hero-title">
-        <div class="wrap hero-grid">
-          <div class="hero-copy">
-            <p class="status reveal"><span class="status-dot" aria-hidden="true"></span>Open to ML and software engineering roles</p>
-            <h1 id="hero-title" class="reveal">
-              Hi, I'm Nishanth.
-              <span class="h1-line">I build ML systems that notice when data goes wrong.</span>
-            </h1>
-            <p class="hero-lede reveal">
-              Software and ML engineer at <b>Dollar General</b>, building anomaly detection and data systems for
-              retail ordering across the store network. PhD student in AI researching self-supervised time-series
-              models. Earlier, deep learning for autonomous-vehicle perception at <b>Tata Consultancy Services</b>.
-            </p>
-            <div class="hero-actions reveal">
-              <a class="btn primary" href="#experience">Explore my experience <span aria-hidden="true">↓</span></a>
-              <a class="btn" href="/resume.pdf" download>Download résumé <span aria-hidden="true">↓</span></a>
-              <a class="btn ghost" href="https://www.linkedin.com/in/ravula-nishanth-0716/">LinkedIn <span aria-hidden="true">↗</span></a>
-              <a class="btn ghost" href="https://github.com/Nishanthravula">GitHub <span aria-hidden="true">↗</span></a>
-            </div>
+        <canvas id="latent" aria-hidden="true"></canvas>
+        <div class="hud" aria-hidden="true">
+          <span class="hud-c tl"></span><span class="hud-c tr"></span><span class="hud-c bl"></span><span class="hud-c br"></span>
+          <p class="hud-tag mono hud-tl">Latent space · <b id="pt-count">4,096</b> simulated embeddings</p>
+          <p class="hud-tag mono hud-tr">Rotation <b id="rot">000.0°</b> · Drift <b>0.02</b></p>
+          <div class="reticle" id="reticle">
+            <span class="r-box"></span>
+            <span class="r-label mono">Outlier · score <b id="r-score">4.7σ</b><br />id: nishanth_ravula</span>
           </div>
-
-          <figure class="hero-chart glass reveal" aria-labelledby="hero-chart-cap">
-            <div class="chart-head">
-              <span class="live"><span class="live-dot" aria-hidden="true"></span>Live detector</span>
-              <span class="mono">robust z-score · seasonal</span>
-            </div>
-            <canvas id="signal" role="img"
-              aria-label="A live line chart of a synthetic, seasonal demand signal with an anomaly score track below it. Points whose score crosses the dashed threshold are flagged."></canvas>
-            <figcaption id="hero-chart-cap">
-              <span>A detector watching a synthetic demand signal. <span id="readout" class="readout"></span></span>
-              <button type="button" id="inject">Inject an anomaly</button>
-            </figcaption>
-          </figure>
         </div>
 
-        <div class="wrap across reveal">
-          <p class="mono">Experience across</p>
-          <ul>
-            <li class="wm wm-dg">Dollar General</li>
-            <li class="wm wm-tcs">Tata Consultancy Services</li>
-            <li class="wm wm-ub">University at Buffalo</li>
-            <li class="wm wm-hw">Halfway</li>
+        <div class="wrap hero-copy">
+          <p class="status mono reveal"><span class="status-dot"></span>Open to ML and software engineering roles</p>
+          <h1 id="hero-title" class="reveal">
+            <span class="h1-small mono">// the outlier you're looking for</span>
+            Nishanth Ravula
+          </h1>
+          <p class="hero-lede reveal">
+            Software and ML engineer. I build <b>anomaly detection and data systems</b> for retail ordering at Dollar
+            General, research self-supervised time-series models as a PhD student in AI, and audit AI systems for
+            fairness.
+          </p>
+          <div class="hero-actions reveal">
+            <a class="btn primary" href="#about">./explore <span aria-hidden="true">↓</span></a>
+            <a class="btn" href="/resume.pdf" download>Download résumé <span aria-hidden="true">↓</span></a>
+            <button type="button" class="btn cmd" data-console>
+              <span class="prompt mono">$</span><span class="mono">type <b>help</b> to explore</span><kbd>⌘K</kbd>
+            </button>
+          </div>
+        </div>
+
+        <div class="ticker" aria-label="Results at a glance">
+          <ul class="ticker-row mono">
+            <li><b>−40%</b> user-side data errors · Dollar General</li>
+            <li><b>+20%</b> perception-model accuracy · TCS</li>
+            <li><b>−85%</b> error-rate disparity · fairness audit</li>
+            <li><b>6</b> published AI audits</li>
+            <li><b>35%</b> faster pages · Halfway</li>
+            <li><b>PhD</b> Artificial Intelligence · in progress</li>
+          </ul>
+          <ul class="ticker-row mono" aria-hidden="true">
+            <li><b>−40%</b> user-side data errors · Dollar General</li>
+            <li><b>+20%</b> perception-model accuracy · TCS</li>
+            <li><b>−85%</b> error-rate disparity · fairness audit</li>
+            <li><b>6</b> published AI audits</li>
+            <li><b>35%</b> faster pages · Halfway</li>
+            <li><b>PhD</b> Artificial Intelligence · in progress</li>
           </ul>
         </div>
-        <a class="scroll-hint" href="#about"><span>Scroll to explore</span><i aria-hidden="true"></i></a>
       </section>
 
       <section id="about" class="chapter" aria-labelledby="about-title">
-        <div class="wrap about-grid">
-          <div>
-            <p class="eyebrow reveal"><span>01</span> / About me</p>
-            <h2 id="about-title" class="reveal">I like problems where the data is messy and <span class="accent">the stakes are real.</span></h2>
-            <div class="prose reveal">
-              <p>
-                Most of my work sits where machine learning meets production systems: catching problems in retail
-                data before they reach a store, making AI agents safer to run, and checking that models treat
-                people fairly.
-              </p>
-              <p>
-                I started out building React front ends, moved into deep learning for autonomous vehicles, and now
-                work on data systems and anomaly detection for a retailer with stores across the country. Alongside
-                that, I'm a PhD student in Artificial Intelligence, writing up RSTAD and publishing my responsible
-                AI audits as I go.
-              </p>
-            </div>
-            <ul class="edu reveal">
-              <li><b>PhD, Artificial Intelligence</b><span>University of the Cumberlands · In progress</span></li>
-              <li><b>MS, Computer Science and Engineering</b><span>University at Buffalo, SUNY · 2022 to 2023</span></li>
-              <li><b>BTech, Computer Science and Engineering</b><span>Sri Indu College of Engineering and Technology · 2017 to 2021</span></li>
-            </ul>
+        <div class="wrap">
+          <div class="mod-head reveal">
+            <p class="eyebrow"><span>01</span> / System profile</p>
+            <p class="led mono"><span></span>Nominal</p>
           </div>
-
-          <aside class="about-side reveal" aria-label="Results at a glance">
-            <ul class="metrics glass">
-              <li><b>40%</b><span>fewer user-side data errors at Dollar General</span></li>
-              <li><b>20%</b><span>higher perception-model accuracy at TCS</span></li>
-              <li><b>85%</b><span>less error-rate disparity in a fairness audit</span></li>
-              <li><b>6</b><span>published audits of AI systems</span></li>
-            </ul>
-            <figure class="callout glass">
-              <blockquote>
+          <div class="about-grid">
+            <div>
+              <h2 id="about-title" class="reveal">I build systems that notice when <span class="accent">data stops making sense.</span></h2>
+              <div class="prose reveal">
                 <p>
-                  “Nishanth is an amazing person to work with. The way he quickly adapts to project requirements is
-                  amazing. He has superb problem-solving skills and is very flexible.”
+                  Most of my work sits where machine learning meets production: catching bad data before it reaches
+                  a store, making AI agents safer to run, and checking that models treat people fairly.
                 </p>
-              </blockquote>
-              <figcaption><b>Pankaj Singh</b> · worked with Nishanth for a year at Tata Consultancy Services</figcaption>
-            </figure>
-          </aside>
+                <p>
+                  I started out building React front ends, moved into deep learning for autonomous vehicles, and now
+                  work on data systems and anomaly detection for a retailer with stores across the country. Alongside
+                  that, I'm a PhD student in Artificial Intelligence, writing up RSTAD and publishing my responsible
+                  AI audits as I go.
+                </p>
+              </div>
+              <div class="term reveal">
+                <p class="term-cmd mono"><span>$</span> ls ~/education</p>
+                <ul class="edu">
+                  <li><b>phd_artificial_intelligence/</b><span>University of the Cumberlands · in progress</span></li>
+                  <li><b>ms_computer_science/</b><span>University at Buffalo, SUNY · 2022 to 2023</span></li>
+                  <li><b>btech_computer_science/</b><span>Sri Indu College of Engineering and Technology · 2017 to 2021</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <aside class="about-side" aria-label="Results and live demo">
+              <ul class="metrics panel reveal">
+                <li><span class="m-key mono">data_errors</span><b>−40%</b><span>user-side, Dollar General</span></li>
+                <li><span class="m-key mono">model_accuracy</span><b>+20%</b><span>AV perception, TCS</span></li>
+                <li><span class="m-key mono">error_disparity</span><b>−85%</b><span>after a fairness fix</span></li>
+                <li><span class="m-key mono">ai_audits</span><b>6</b><span>published on GitHub</span></li>
+              </ul>
+
+              <figure class="hero-chart panel reveal" aria-labelledby="hero-chart-cap">
+                <div class="chart-head">
+                  <span class="live"><span class="live-dot" aria-hidden="true"></span>Live telemetry</span>
+                  <span class="mono">robust z-score · seasonal</span>
+                </div>
+                <canvas id="signal" role="img"
+                  aria-label="A live line chart of a synthetic, seasonal demand signal with an anomaly score track below it. Points whose score crosses the dashed threshold are flagged."></canvas>
+                <figcaption id="hero-chart-cap">
+                  <span>A detector watching a synthetic demand stream. <span id="readout" class="readout"></span></span>
+                  <button type="button" id="inject">Inject an anomaly</button>
+                </figcaption>
+              </figure>
+
+              <figure class="callout panel reveal">
+                <p class="term-cmd mono"><span>$</span> cat peer_review.txt</p>
+                <blockquote>
+                  <p>
+                    “Nishanth is an amazing person to work with. The way he quickly adapts to project requirements is
+                    amazing. He has superb problem-solving skills and is very flexible.”
+                  </p>
+                </blockquote>
+                <figcaption><b>Pankaj Singh</b> · worked with Nishanth for a year at Tata Consultancy Services</figcaption>
+              </figure>
+            </aside>
+          </div>
         </div>
       </section>
 
@@ -197,7 +226,7 @@
           <div class="trace-pin">
             <div class="wrap trace-head">
               <div>
-                <p class="eyebrow"><span>02</span> / Experience</p>
+                <p class="eyebrow"><span>02</span> / Run log</p>
                 <h2 id="experience-title">Seven years, <span class="accent">read as one signal.</span></h2>
               </div>
               <p class="trace-readout mono" aria-hidden="true">
@@ -222,7 +251,7 @@
 
         <div class="wrap">
           <div class="chapter-head">
-            <p class="eyebrow reveal">In detail</p>
+            <p class="eyebrow reveal"><span>$</span> journalctl --detail</p>
             <p class="lead reveal">Newest first: retail data systems, then autonomous-vehicle perception, then the web, where I started.</p>
           </div>
 
@@ -234,6 +263,7 @@
                 <p class="company">Dollar General</p>
                 <p class="role">Software Developer</p>
                 <p class="when mono">April 2024 to present</p>
+                <p class="state mono run"><span></span>running</p>
               </div>
               <div class="job-body glass">
                 <p class="job-eyebrow mono">Retail data · Anomaly detection</p>
@@ -258,6 +288,7 @@
                 <p class="company">Tata Consultancy Services</p>
                 <p class="role">Assistant System Engineer</p>
                 <p class="when mono">July 2021 to July 2022</p>
+                <p class="state mono"><span></span>exited 0</p>
               </div>
               <div class="job-body glass">
                 <p class="job-eyebrow mono">Deep learning · Autonomous vehicles</p>
@@ -282,6 +313,7 @@
                 <p class="company">Halfway</p>
                 <p class="role">Web Developer</p>
                 <p class="when mono">February 2020 to June 2021</p>
+                <p class="state mono"><span></span>exited 0</p>
               </div>
               <div class="job-body glass">
                 <p class="job-eyebrow mono">Web · Front end</p>
@@ -302,6 +334,7 @@
                 <p class="company">PrimeFort</p>
                 <p class="role">Frontend Developer intern</p>
                 <p class="when mono">October 2019 to January 2020</p>
+                <p class="state mono"><span></span>exited 0</p>
               </div>
               <div class="job-body glass">
                 <p class="job-eyebrow mono">Internship</p>
@@ -317,7 +350,10 @@
       <section id="work" class="chapter" aria-labelledby="work-title">
         <div class="wrap">
           <div class="chapter-head">
-            <p class="eyebrow reveal"><span>03</span> / Selected work</p>
+            <div class="mod-head reveal">
+              <p class="eyebrow"><span>03</span> / Deployments</p>
+              <p class="led mono"><span></span>5 services</p>
+            </div>
             <h2 id="work-title" class="reveal">Research and tools that make <span class="accent">data and AI easier to trust.</span></h2>
             <p class="lead reveal">Open any project for the full story. Most come with a live demo you can play with.</p>
           </div>
@@ -415,7 +451,10 @@
       <section id="skills" class="chapter" aria-labelledby="skills-title">
         <div class="wrap">
           <div class="chapter-head">
-            <p class="eyebrow reveal"><span>04</span> / Technical skills</p>
+            <div class="mod-head reveal">
+              <p class="eyebrow"><span>04</span> / Stack</p>
+              <p class="led mono"><span></span>Resolved</p>
+            </div>
             <h2 id="skills-title" class="reveal">The tools I reach for, <span class="accent">from model to production.</span></h2>
           </div>
 
@@ -496,58 +535,75 @@
       </section>
 
       <section id="contact" class="chapter contact" aria-labelledby="contact-title">
-        <div class="wrap contact-grid">
-          <div>
-            <p class="eyebrow reveal"><span>05</span> / Contact</p>
-            <h2 id="contact-title" class="reveal">Let's build something <span class="accent">reliable.</span></h2>
-            <p class="lead reveal">
-              I'm looking for my next role in ML engineering, anomaly detection or applied AI, and I'm always glad
-              to talk about research collaborations. Based in Texas, open to relocation.
-            </p>
-            <div class="hero-actions reveal">
-              <a class="btn primary" href="mailto:nishanth.ravula@outlook.com">Email me <span aria-hidden="true">↗</span></a>
-              <a class="btn" href="https://www.linkedin.com/in/ravula-nishanth-0716/">LinkedIn <span aria-hidden="true">↗</span></a>
-              <a class="btn" href="https://github.com/Nishanthravula">GitHub <span aria-hidden="true">↗</span></a>
-              <a class="btn" href="/resume/">Résumé</a>
-            </div>
-            <p class="mail mono reveal"><a href="mailto:nishanth.ravula@outlook.com">nishanth.ravula@outlook.com</a></p>
+        <div class="wrap">
+          <div class="mod-head reveal">
+            <p class="eyebrow"><span>05</span> / Uplink</p>
+            <p class="led mono"><span></span>Listening</p>
           </div>
-          <div class="form-card glass reveal">
-            <h3>Or send a message</h3>
-            <form name="contact" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company">
-              <input type="hidden" name="form-name" value="contact" />
-              <p class="hp">
-                <label>Leave this empty <input type="text" name="company" tabindex="-1" autocomplete="off" /></label>
+          <div class="contact-grid">
+            <div>
+              <h2 id="contact-title" class="reveal">Open a <span class="accent">channel.</span></h2>
+              <p class="lead reveal">
+                I'm looking for my next role in ML engineering, anomaly detection or applied AI, and I'm always glad
+                to talk about research collaborations. Based in Texas, open to relocation.
               </p>
-              <div>
-                <label for="f-name">Name</label>
-                <input id="f-name" type="text" name="name" autocomplete="name" required />
-              </div>
-              <div>
-                <label for="f-email">Email</label>
-                <input id="f-email" name="email" type="email" autocomplete="email" required />
-              </div>
-              <div class="full">
-                <label for="f-message">Message</label>
-                <textarea id="f-message" name="message" required></textarea>
-              </div>
-              <div class="full">
-                <button type="submit" class="primary">Send message</button>
-              </div>
-            </form>
+              <ul class="links mono reveal">
+                <li><span>email</span><a href="mailto:nishanth.ravula@outlook.com">nishanth.ravula@outlook.com</a></li>
+                <li><span>linkedin</span><a href="https://www.linkedin.com/in/ravula-nishanth-0716/">in/ravula-nishanth-0716</a></li>
+                <li><span>github</span><a href="https://github.com/Nishanthravula">github.com/Nishanthravula</a></li>
+                <li><span>résumé</span><a href="/resume/">nishanthravula.netlify.app/resume</a></li>
+              </ul>
+            </div>
+            <div class="form-card panel reveal">
+              <p class="term-cmd mono"><span>$</span> send --to nishanth</p>
+              <form name="contact" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company">
+                <input type="hidden" name="form-name" value="contact" />
+                <p class="hp">
+                  <label>Leave this empty <input type="text" name="company" tabindex="-1" autocomplete="off" /></label>
+                </p>
+                <div>
+                  <label for="f-name" class="mono">--name</label>
+                  <input id="f-name" type="text" name="name" autocomplete="name" required />
+                </div>
+                <div>
+                  <label for="f-email" class="mono">--email</label>
+                  <input id="f-email" name="email" type="email" autocomplete="email" required />
+                </div>
+                <div class="full">
+                  <label for="f-message" class="mono">--message</label>
+                  <textarea id="f-message" name="message" required></textarea>
+                </div>
+                <div class="full">
+                  <button type="submit" class="primary">Transmit <span aria-hidden="true">→</span></button>
+                </div>
+              </form>
+            </div>
           </div>
         </div>
       </section>
     </main>
 
     <footer class="site-foot">
-      <div class="wrap foot-inner">
-        <span>© 2026 Nishanth Ravula</span>
-        <span>Designed and built by hand. <a href="https://github.com/Nishanthravula/Personal_portfolio">Source</a></span>
+      <div class="wrap foot-inner mono">
+        <span>nr//portfolio · build 2026.12 · © Nishanth Ravula</span>
+        <span>Hand-written HTML, CSS and WebGL. <a href="https://github.com/Nishanthravula/Personal_portfolio">source</a></span>
       </div>
     </footer>
 
-    <!-- Case studies: opened from the project tiles -->
+    <dialog class="console" id="console" aria-label="Command console">
+      <div class="con-bar mono">
+        <span><i></i><i></i><i></i></span>
+        <span>nishanth@portfolio: ~</span>
+        <button type="button" class="con-close" data-console-close aria-label="Close the console">esc</button>
+      </div>
+      <div class="con-out mono" id="con-out" aria-live="polite"></div>
+      <form class="con-in mono" id="con-form" autocomplete="off">
+        <label for="con-input"><span class="u">nishanth@portfolio</span>:<span class="p">~</span>$</label>
+        <input id="con-input" type="text" spellcheck="false" autocapitalize="off" aria-describedby="con-hint" />
+      </form>
+      <p class="con-hint mono" id="con-hint">Try <button type="button" data-cmd="whoami">whoami</button> <button type="button" data-cmd="ls">ls</button> <button type="button" data-cmd="open rstad">open rstad</button> <button type="button" data-cmd="resume">resume</button> <button type="button" data-cmd="help">help</button> · Tab completes · ↑ history</p>
+    </dialog>
+
     <dialog class="case" id="case-rstad" aria-labelledby="case-rstad-title">
       <div class="case-head">
         <div>

@@ -223,7 +223,7 @@
     flagsEl.textContent = String(flags);
     setStep(active);
     stage.classList.toggle("done", u >= legs.length - 0.001);
-    document.documentElement.classList.toggle("quiet-bg", rect.top < vh && rect.bottom > 0);
+    
   }
 
   let queued = false;

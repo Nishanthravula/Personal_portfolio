@@ -2,12 +2,12 @@
 
 Personal site of Nishanth Ravula: anomaly detection, ML systems and responsible AI.
 
-A single, hand-built page over an animated background (a slow aurora with drifting data signals
-that occasionally spike and get flagged). It reads as numbered chapters: a hero with a live anomaly
-detector, 01 About, 02 Experience (a pinned stage where scrolling draws the career as one signal line, flagging each
-measurable result, then a timeline with the detail), 03 Selected work (cards
-that open case studies with live demos), 04 Skills and 05 Contact. Dark by default, with a light theme.
-Static HTML, CSS and a few small scripts: no frameworks, no build step.
+A single, hand-built page styled as an engineer's console. The hero is a slowly turning latent space
+drawn in raw WebGL, with one point flagged as the outlier. A command console (⌘K, Ctrl+K or /) can
+navigate the page, open case studies and print answers. Sections are system modules: 01 Profile
+(results and a live detector), 02 Run log (the career drawn as one signal as you scroll, then the
+detail), 03 Deployments (case studies with live demos), 04 Stack and 05 Uplink. Dark by default,
+with a light theme.
 
 Case studies have their own links: `/#rstad`, `/#audit`, `/#guard`, `/#serve`, `/#agents`.
 
@@ -24,7 +24,8 @@ Case studies have their own links: `/#rstad`, `/#audit`, `/#guard`, `/#serve`, `
 | `assets/theme.js` | Applies the saved theme before first paint |
 | `assets/fonts/` | Self-hosted Geist and Geist Mono |
 | `assets/trace.js` | The Experience stage: draws the career signal from scroll progress |
-| `assets/ambient.js` | The animated page background; pauses when hidden, still frame for reduced motion |
+| `assets/latent.js` | The hero's WebGL latent space and outlier reticle; pauses off screen |
+| `assets/console.js` | The command console and the header clock |
 | `assets/icons/` | Technology logos from devicon (MIT) for the skills section |
 | `thanks/`, `404.html` | Contact-form confirmation and not-found pages |
 | `netlify.toml` | Security headers, caching and redirects from old URLs |
