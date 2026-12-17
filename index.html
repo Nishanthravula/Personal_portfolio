@@ -29,11 +29,12 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/assets/site.css?v=b8aa510a2d" />
+    <link rel="stylesheet" href="/assets/site.css?v=7f36db3700" />
     <script src="/assets/theme.js?v=32655ac0b0"></script>
-    <script src="/assets/ambient.js?v=490b074067" defer></script>
+    <script src="/assets/ambient.js?v=198ffc75d0" defer></script>
     <script src="/assets/signal.js?v=8cf79be833" defer></script>
     <script src="/assets/figures.js?v=457213f7b7" defer></script>
+    <script src="/assets/trace.js?v=79443aadfb" defer></script>
     <script src="/assets/site.js?v=7e73e30dbe" defer></script>
 
     <script type="application/ld+json">
@@ -191,11 +192,37 @@
         </div>
       </section>
 
-      <section id="experience" class="chapter" aria-labelledby="experience-title">
+      <section id="experience" class="chapter chapter-exp" aria-labelledby="experience-title">
+        <div class="trace-stage" id="trace-stage">
+          <div class="trace-pin">
+            <div class="wrap trace-head">
+              <div>
+                <p class="eyebrow"><span>02</span> / Experience</p>
+                <h2 id="experience-title">Seven years, <span class="accent">read as one signal.</span></h2>
+              </div>
+              <p class="trace-readout mono" aria-hidden="true">
+                <span>Year <b class="t-year">2019</b></span>
+                <span>Flagged <b class="t-flags">0</b> / 3</span>
+              </p>
+            </div>
+            <div class="trace-canvas">
+              <svg id="trace-svg" role="img"
+                aria-label="A signal line drawn across my career from 2019 to today, in five stretches: PrimeFort, Halfway, Tata Consultancy Services, University at Buffalo and Dollar General. Three spikes are flagged: 35% faster pages at Halfway, 20% more accurate models at TCS, and 40% fewer data errors at Dollar General."></svg>
+            </div>
+            <div class="wrap trace-foot">
+              <ol class="trace-steps" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ol>
+              <div class="trace-step" aria-live="polite">
+                <p class="mono t-when">October 2019 to January 2020</p>
+                <p class="t-title">PrimeFort · Frontend Developer intern</p>
+                <p class="t-body">Where it started: React interfaces for client websites.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div class="wrap">
           <div class="chapter-head">
-            <p class="eyebrow reveal"><span>02</span> / Experience</p>
-            <h2 id="experience-title" class="reveal">From web front ends to <span class="accent">ML in production.</span></h2>
+            <p class="eyebrow reveal">In detail</p>
             <p class="lead reveal">Newest first: retail data systems, then autonomous-vehicle perception, then the web, where I started.</p>
           </div>
 

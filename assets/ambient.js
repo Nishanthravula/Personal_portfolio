@@ -135,7 +135,10 @@
       f.x -= f.line.speed * 2 * SCALE; // drift with the signal
     });
     flags = flags.filter((f) => f.age < 120);
-    if (flags.length < 2 && Math.random() < 1 / 110) {
+    // no flags of its own while the career signal is on screen: those flags mean something
+    if (root.classList.contains("quiet-bg")) {
+      flags.forEach((f) => (f.age = Math.max(f.age, 100))); // fade out the ones already showing
+    } else if (flags.length < 2 && Math.random() < 1 / 110) {
       flags.push({
         line: lines[Math.floor(Math.random() * lines.length)],
         x: w * (0.35 + Math.random() * 0.55),

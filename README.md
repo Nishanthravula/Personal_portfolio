@@ -4,7 +4,8 @@ Personal site of Nishanth Ravula: anomaly detection, ML systems and responsible 
 
 A single, hand-built page over an animated background (a slow aurora with drifting data signals
 that occasionally spike and get flagged). It reads as numbered chapters: a hero with a live anomaly
-detector, 01 About, 02 Experience (a timeline that fills as you scroll), 03 Selected work (cards
+detector, 01 About, 02 Experience (a pinned stage where scrolling draws the career as one signal line, flagging each
+measurable result, then a timeline with the detail), 03 Selected work (cards
 that open case studies with live demos), 04 Skills and 05 Contact. Dark by default, with a light theme.
 Static HTML, CSS and a few small scripts: no frameworks, no build step.
 
@@ -22,6 +23,7 @@ Case studies have their own links: `/#rstad`, `/#audit`, `/#guard`, `/#serve`, `
 | `assets/site.js` | Theme switch, case-study dialogs, mobile menu, section highlighting, slider fills |
 | `assets/theme.js` | Applies the saved theme before first paint |
 | `assets/fonts/` | Self-hosted Geist and Geist Mono |
+| `assets/trace.js` | The Experience stage: draws the career signal from scroll progress |
 | `assets/ambient.js` | The animated page background; pauses when hidden, still frame for reduced motion |
 | `assets/icons/` | Technology logos from devicon (MIT) for the skills section |
 | `thanks/`, `404.html` | Contact-form confirmation and not-found pages |
